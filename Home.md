@@ -4,8 +4,11 @@
 接口：
 `api1：template <typename T> int subscribe(std::function<void(const T &)> callback)`
 `api2：template <typename T> bool publish(T event)`
-目前就是使用ipc的push到同一个总线上，然后所有的监听者都能唤醒。
+目前就是使用ipc的push到同一个总线上，然后所有的监听者都能唤醒。 这个目前已经实现。
 2：request/response调用模型，同样用户只用关心类型。实现的点对点通信,支持timeout.
+谁在订阅该类型呢， service provider  注册的时候进行广播，告诉自己注册了该类型，
+如果有多个人注册了该类型呢？ 注册者需要报错，说明已经有人提供该服务了。
+
 同步request和异步request类型。
 //同步调用，
 接口声明：
@@ -15,7 +18,9 @@
 `struct Request_t {int req} ;`
 `struct Response_t {int req;}`
 `Request_t  req = {1};`
-`auto resp = IpcBus.instance().request(req); //用户不用关心对应的对应的service在哪里，ipcbus来维护这样的对应的关系，`
+`auto resp = IpcBus.instance().request(req); //用户不用关心对应的对应的service在哪里，ipcbus来维护这样的对应的关系，
+`
+和publish差不多，只是先找到对应的busname然后send。 send完之后，就启动一个线程等待，收到回复后，然后返回response。反之触发timeout。
 //异步调用
 接口声明：
 `template <typename Req, typename Resp> void request(Req req).then(std::function<void(const Resp&)>, [OnError&& g](std::function<void(const RespTimeout&)>));`
