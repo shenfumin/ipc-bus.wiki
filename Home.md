@@ -42,3 +42,8 @@ service provider调用方
 
 支持多线程和多进程publish和subscribe
 支持多进程request
+
+问题点：
+1：request需要在多个线程中使用，那么前面只使用类型的耦合的事情，必须添加一个reqid。根据reqid来区分
+
+
