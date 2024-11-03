@@ -40,3 +40,5 @@ service provider调用方
 `return resp;`
 `});`
 
+支持多线程和多进程publish和subscribe
+支持多进程request
